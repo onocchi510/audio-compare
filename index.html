@@ -7,14 +7,14 @@
 <meta name="description" content="2つの音源を上下に入れて聴き比べるツール。波形をドラッグすると両方が同じ秒数に移動し、再生したまま上・下・両方を切り替えられる。ドラッグで片方だけのタイミング調整、音量そろえ、くり返し再生つき。黄色い画面。audio A/B comparison player, mp3 wav compare.">
 <link rel="stylesheet" crossorigin media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<meta name="apple-mobile-web-app-title" content="聴き比べ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffd42e">
+<meta name="apple-mobile-web-app-title" content="聴き比べ"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f5b82e">
 <style>
-:root{--bg:#ffd42e;--ink:#2b2000;--panel:#fffbe6;--line:#e3c65a;--soft:#fff0ad;--a:#d95b00;--b:#7a5600}
+:root{--bg:#f5b82e;--ink:#1a1608;--panel:#ffffff;--line:#ddd3b4;--soft:#fdefc6;--a:#cf4f00;--b:#7a5600}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}body{min-height:100%}
 body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:500 16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;display:flex;flex-direction:column;overflow-x:clip}
 button,.pick{font:inherit;font-weight:800;color:var(--ink);background:var(--soft);border:0;border-radius:12px;min-height:44px;padding:6px 12px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-button:hover,.pick:hover{background:#ffe57a}
+button:hover,.pick:hover{background:#fbdf98}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible,.pick:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 input[type=range]{accent-color:var(--ink);width:100%;height:32px;margin:0;cursor:pointer}
@@ -75,7 +75,7 @@ footer input[type=range]{accent-color:var(--bg)}
 .ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 20px}
 .ctl .five,.sw{gap:6px}
 .sw{display:grid;grid-template-columns:repeat(3,1fr)}
-footer button{background:#54440f;color:#fff}footer button:hover{background:#6e5a17}
+footer button{background:#3f3820;color:#fff}footer button:hover{background:#565033}
 #play{background:var(--bg);color:var(--ink);display:grid;place-items:center}
 #play svg{width:24px;height:24px;fill:currentColor}
 footer [aria-pressed=true]{background:#fff!important;color:var(--ink)!important}
@@ -92,7 +92,7 @@ footer :focus-visible{outline-color:#fff}
 <script>
 {
 const $=i=>document.getElementById(i);
-const LB=['上','下'],COL=[['#d95b00','#f2b98d'],['#7a5600','#cdb673']],PPS=400;
+const LB=['上','下'],COL=[['#cf4f00','#f2b98d'],['#7a5600','#cdb673']],PPS=400;
 $('tracks').innerHTML=LB.map((l,i)=>`<section class="track" id="t${i}" aria-label="${l}の音源">
 <div class="head"><span class="tag">${l}</span><span class="name" id="name${i}">音源を入れてください</span><label class="pick" id="chg${i}" hidden>変更<input class="vh" type="file" id="fb${i}"></label></div>
 <div class="drop" id="drop${i}"><p>ここに音源ファイルをドラッグ</p><label class="pick">ファイルを選ぶ<input class="vh" type="file" id="fa${i}"></label><small>mp3、wav、m4a など</small></div>
@@ -203,10 +203,10 @@ function draw(i,p){const t=T[i],c=$('cv'+i),w=c.clientWidth,h=c.clientHeight;if(
   const r=Math.min(2,devicePixelRatio||1),W=Math.round(w*r),H=Math.round(h*r);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
   const g=c.getContext('2d'),L=mv?mv.L:total(),span=zoom||L,s0=zoom?p-zoom/2:0,X=x=>(x-s0)/span*w;
   g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
-  if(la!==null){g.fillStyle='#ffd42e';const x=X(la);g.fillRect(x,0,lb===null?2:X(lb)-x,h)}
+  if(la!==null){g.fillStyle='#fbd98a';const x=X(la);g.fillRect(x,0,lb===null?2:X(lb)-x,h)}
   const step=[.1,.2,.5,1,2,5,10,30,60,120,300,600,1800].find(s=>s/span*w>=58)||3600;
   g.font='500 13px sans-serif';g.textAlign='left';
-  for(let k=Math.max(0,Math.ceil(s0/step));k*step<=Math.min(L,s0+span);k++){const x=X(k*step),v=k*step;g.fillStyle='#d9bd55';g.fillRect(x,0,1,h);g.fillStyle='#5c4700';
+  for(let k=Math.max(0,Math.ceil(s0/step));k*step<=Math.min(L,s0+span);k++){const x=X(k*step),v=k*step;g.fillStyle='#dcc68c';g.fillRect(x,0,1,h);g.fillStyle='#5d573f';
     if(x+30<w)g.fillText(step<1?v.toFixed(1):Math.floor(v/60)+':'+String(Math.round(v)%60).padStart(2,'0'),x+3,h-5)}
   const mid=(h-18)/2+2,amp=mid-3,px=X(p),n=Math.ceil(w/2),key=[w,L,t.shift].join();
   let cols=t.cols;if(zoom||t.key!==key){cols=new Float32Array(n);
@@ -214,7 +214,7 @@ function draw(i,p){const t=T[i],c=$('cv'+i),w=c.clientWidth,h=c.clientHeight;if(
       for(let j=Math.max(0,a);j<b&&j<t.pk.length;j++)if(t.pk[j]>m)m=t.pk[j];cols[k]=m/t.top}
     if(zoom)t.key='';else{t.cols=cols;t.key=key}}
   for(let k=0;k<n;k++){const x=s0+k*2/w*span-t.shift;if(x<0||x>t.buf.duration)continue;const y=Math.max(.6,cols[k]*amp);g.fillStyle=COL[i][k*2<px?0:1];g.fillRect(k*2,mid-y,1.5,y*2)}
-  g.fillStyle='#2b2000';g.fillRect(Math.min(w-3,Math.max(0,px-1.5)),0,3,h)}
+  g.fillStyle='#1a1608';g.fillRect(Math.min(w-3,Math.max(0,px-1.5)),0,3,h)}
 function tick(){if(!playing||drag)return;const p=cur();if(la!==null&&lb!==null&&p>=lb){seek(la);return}
   if(p>=total()){pos=total();playing=false;halt();ui()}}
 function frame(){tick();if(playing||dirty){dirty=false;const p=cur();draw(0,p);draw(1,p);$('now').textContent=fmt(p);if(!drag||document.activeElement!==$('seek'))$('seek').value=p}

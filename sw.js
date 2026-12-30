@@ -1,5 +1,5 @@
 // 音源聴き比べ：一度開いたあとは、電波がなくても使えるようにする
-const NAME='audio-compare-v1',HOME=new URL('./',self.location).href;
+const NAME='audio-compare-v2',HOME=new URL('./',self.location).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(NAME);
   await c.put(HOME,await ok(HOME));
